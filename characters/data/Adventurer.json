@@ -1,0 +1,15 @@
+{
+  "id": "adventurer",
+  "name": "冒險者",
+  "stats": {
+    "hp": { "min": 50, "max": 70 },
+    "atk": { "min": 10, "max": 16 },
+    "def": { "min": 3, "max": 6 }
+  },
+  "animations": {
+    "idle": { "sprite": "assets/ char/Adventurer/Adventurer_idle.png" },
+    "run": { "sprite": "assets/ char/Adventurer/Adventurer_run.png" },
+    "atk": { "sprite": "assets/ char/Adventurer/Adventurer_atk.png" },
+    "die": { "sprite": "assets/ char/Adventurer/Adventurer_die.png" }
+  }
+}

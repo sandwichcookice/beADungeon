@@ -1,0 +1,15 @@
+{
+  "id": "goblin",
+  "name": "哥布林",
+  "stats": {
+    "hp": { "min": 70, "max": 80 },
+    "atk": { "min": 10, "max": 14 },
+    "def": { "min": 2, "max": 5 }
+  },
+  "animations": {
+    "idle": { "sprite": "assets/ char/Goblin/Goblin_idel.png" },
+    "run": { "sprite": "assets/ char/Goblin/Goblin_run.png" },
+    "atk": { "sprite": "assets/ char/Goblin/Goblin_atk.png" },
+    "die": { "sprite": "assets/ char/Goblin/Goblin_die.png" }
+  }
+}

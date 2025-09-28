@@ -1,0 +1,15 @@
+{
+  "id": "brave",
+  "name": "勇者",
+  "stats": {
+    "hp": { "min": 700, "max": 700 },
+    "atk": { "min": 80, "max": 80 },
+    "def": { "min": 50, "max": 50 }
+  },
+  "animations": {
+    "idle": { "sprite": "assets/ char/Brave/Brave_idle.png" },
+    "run": { "sprite": "assets/ char/Brave/Brave_run.png" },
+    "atk": { "sprite": "assets/ char/Brave/Brave_atk.png" },
+    "die": { "sprite": "assets/ char/Brave/Brave_die.png" }
+  }
+}

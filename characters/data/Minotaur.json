@@ -1,0 +1,15 @@
+{
+  "id": "minotaur",
+  "name": "牛頭人",
+  "stats": {
+    "hp": { "min": 500, "max": 600 },
+    "atk": { "min": 80, "max": 100 },
+    "def": { "min": 40, "max": 50 }
+  },
+  "animations": {
+    "idle": { "sprite": "assets/ char/Minotaur/Minotaur_idle.png" },
+    "run": { "sprite": "assets/ char/Minotaur/Minotaur_run.png" },
+    "atk": { "sprite": "assets/ char/Minotaur/Minotaur_atk.png" },
+    "die": { "sprite": "assets/ char/Minotaur/Minotaur_die.png" }
+  }
+}

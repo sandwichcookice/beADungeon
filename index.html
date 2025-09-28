@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Be A Dungeon - Build System Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- 主選單 -->
+    <div id="main-menu" aria-label="主選單">
+      <div class="menu-container">
+        <div class="menu-header">
+          <h1 class="game-title">Be A Dungeon</h1>
+          <p class="game-subtitle">成為地牢 - 塔防策略遊戲</p>
+        </div>
+        
+        <div class="menu-content">
+          <div class="menu-buttons">
+            <button id="start-game-btn" class="menu-btn primary">
+              <span class="btn-icon">🏰</span>
+              <span class="btn-text">開始遊戲</span>
+            </button>
+            
+            <button id="show-manual-btn" class="menu-btn secondary">
+              <span class="btn-icon">📋</span>
+              <span class="btn-text">遊戲說明</span>
+            </button>
+          </div>
+        </div>
+        
+        <div class="menu-footer">
+          <p class="version-info">v1.0.0</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 遊戲說明面板 -->
+    <div id="game-manual" aria-label="遊戲說明" hidden>
+      <div class="manual-container">
+        <div class="manual-header">
+          <h2>遊戲說明</h2>
+          <button id="close-manual-btn" class="close-btn">×</button>
+        </div>
+        
+        <div class="manual-content">
+          <div class="manual-section">
+            <h3>🎯 遊戲目標</h3>
+            <p>作為地牢主人，你需要建造防禦設施來抵禦冒險者和勇者的入侵，保護你的主建築。敵軍佔領主建築3秒後即失敗，必須善用陷阱、友軍和建築布局來阻止他們。</p>
+          </div>
+          
+          <div class="manual-section">
+            <h3>🏗️ 建造系統</h3>
+            <ul>
+              <li><strong>房間 (20靈能)</strong> - 基礎建築，提供建造空間和敵軍通道</li>
+              <li><strong>轉角走廊 (12靈能)</strong> - L型走廊，改變敵軍行進方向</li>
+              <li><strong>直線走廊 (14靈能)</strong> - 一字型走廊，延長敵軍路徑</li>
+              <li><strong>十字走廊 (16靈能)</strong> - 四向連接的複雜走廊</li>
+              <li><strong>⚠️ 重要:</strong> 兩個房間不能直接相鄰，必須用走廊連接</li>
+              <li><strong>小兵生成點 (18靈能)</strong> - 召喚哥布林守衛 (消耗5人力，7秒冷卻)</li>
+              <li><strong>Boss召喚陣 (60靈能)</strong> - 召喚強力米諾陶 (消耗50人力，30秒冷卻)</li>
+              <li><strong>地刺陷阱 (8靈能)</strong> - 對經過的敵軍造成8點真實傷害</li>
+              <li><strong>人力資源 (20靈能)</strong> - 每秒提供1點人力，勇者可摧毀</li>
+            </ul>
+          </div>
+          
+          <div class="manual-section">
+            <h3>⚔️ 敵軍與波次機制</h3>
+            <ul>
+              <li><strong>敵軍數量:</strong> 第1天3-4隻，第2天5-6隻，第3天8-9隻，之後遞增</li>
+              <li><strong>冒險者:</strong> 普通敵軍，血量較低，擊殺獲得10靈能</li>
+              <li><strong>勇者:</strong> 僅在5的倍數天(第5、10、15天...)有機會出現</li>
+              <li><strong>勇者生成機率 = 規模等級 × 10%</strong> (規模等級 ≈ 天數 × 0.6)</li>
+              <li><strong>勇者限制:</strong> 20天前最多同時1隻，20天後無限制</li>
+              <li><strong>重生點擴展:</strong> 每4天增加1個敵軍重生點 (第5-8天有2個重生點)</li>
+              <li>勇者血量高、攻擊力強，擊殺獲得100靈能，能摧毀人力資源點</li>
+            </ul>
+          </div>
+          
+          <div class="manual-section">
+            <h3>🛡️ 友軍單位</h3>
+            <ul>
+              <li><strong>哥布林 (5人力，7秒冷卻)</strong> - 基礎守衛，適合數量優勢戰術</li>
+              <li><strong>米諾陶 (50人力，30秒冷卻)</strong> - 強力Boss單位，高血量高攻擊</li>
+              <li>友軍會自動尋找並攻擊最近的敵軍</li>
+              <li>合理部署友軍位置可創造地形優勢</li>
+            </ul>
+          </div>
+          
+          <div class="manual-section">
+            <h3>📊 資源管理</h3>
+            <ul>
+              <li><strong>靈能:</strong> 建造設施的主要資源，擊殺敵軍獲得</li>
+              <li><strong>人力:</strong> 召喚友軍消耗，由人力資源建築產生</li>
+              <li><strong>建造限制:</strong> 遊戲開始前必須建造至少1個房間或走廊</li>
+              <li><strong>經濟平衡:</strong> 人力資源點投資大但關鍵，需妥善保護</li>
+            </ul>
+          </div>
+          
+          <div class="manual-section">
+            <h3>🎮 操作控制</h3>
+            <ul>
+              <li><strong>建造模式:</strong> 選擇要建造的設施，左鍵放置</li>
+              <li><strong>檢視模式:</strong> 查看現有建築，召喚友軍</li>
+              <li><strong>右鍵/ESC:</strong> 取消當前操作</li>
+              <li><strong>右鍵/中鍵長按拖拽:</strong> 移動視角</li>
+            </ul>
+          </div>
+          
+          <div class="manual-section">
+            <h3>💡 戰術建議</h3>
+            <ul>
+              <li><strong>迷宮設計:</strong> 用走廊創造複雜路徑，延長敵軍到達時間</li>
+              <li><strong>陷阱布局:</strong> 在窄道和必經之路放置地刺陷阱</li>
+              <li><strong>資源保護:</strong> 將人力資源點放在最內層，重點防守</li>
+              <li><strong>友軍配置:</strong> 哥布林適合批量部署，米諾陶適合關鍵防線</li>
+              <li><strong>勇者應對:</strong> 5的倍數天要特別小心，準備額外防禦</li>
+              <li><strong>經濟發展:</strong> 早期投資人力資源，中後期依靠友軍數量</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="manual-footer">
+          <button id="close-manual-footer-btn" class="menu-btn secondary">返回選單</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 戰鬥戰報面板 -->
+    <div id="combat-log" aria-label="戰鬥戰報" hidden>
+      <div class="combat-header">戰鬥戰報</div>
+      <div class="combat-messages" id="combat-messages">
+        <!-- 戰鬥訊息會動態插入這裡 -->
+      </div>
+      <button id="clear-combat-log" class="clear-btn">清空</button>
+    </div>
+    
+    <!-- 戰報簡報面板 -->
+    <div id="battle-report" aria-label="戰報簡報" hidden>
+      <div class="report-header">戰報簡報</div>
+      <div class="report-content">
+        <div class="report-stats">
+          <div class="stat-item">
+            <span class="stat-label">殺死冒險者：</span>
+            <span class="stat-value" id="adventurers-killed">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">殺死勇者：</span>
+            <span class="stat-value" id="braves-killed">0</span>
+          </div>
+          <div class="stat-item trap">
+            <span class="stat-label">陷阱傷害：</span>
+            <span class="stat-value" id="trap-damage">0</span>
+          </div>
+          <div class="stat-item psychic">
+            <span class="stat-label">獲得靈能：</span>
+            <span class="stat-value" id="psychic-earned">0</span>
+          </div>
+        </div>
+      </div>
+      <div class="report-actions">
+        <button id="continue-next-day" class="continue-btn">繼續下一天</button>
+      </div>
+    </div>
+
+    <!-- 遊戲失敗面板 -->
+    <div id="game-over" aria-label="遊戲失敗" hidden>
+      <div class="game-over-header">防守失敗</div>
+      <div class="game-over-content">
+        <div class="game-over-icon">💀</div>
+        <div class="game-over-message" id="defeat-message">
+          敵軍成功佔領了主建築
+        </div>
+        <div class="game-over-stats">
+          <div class="stat-item">
+            <span class="stat-label">生存天數：</span>
+            <span class="stat-value" id="survived-days">1</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">總擊殺：</span>
+            <span class="stat-value" id="total-kills">0</span>
+          </div>
+        </div>
+      </div>
+      <div class="game-over-actions">
+        <button id="restart-game" class="restart-btn">重新開始</button>
+      </div>
+    </div>
+    
+    <canvas id="game-canvas" aria-label="建設畫布"></canvas>
+    <!-- 資源面板 -->
+    <div id="resource-panel" aria-label="資源概覽">
+      <div class="res-badge" data-type="manpower"><span class="res-label">人力</span><span class="res-value" id="res-manpower">0</span></div>
+      <div class="res-badge" data-type="psy"><span class="res-label">靈能</span><span class="res-value" id="res-psy">0</span></div>
+      <div class="res-badge" data-type="days"><span class="res-label">天數</span><span class="res-value" id="res-days">1</span></div>
+      <div class="res-badge" data-type="scale"><span class="res-label">規模</span><span class="res-value" id="res-scale">0</span></div>
+    </div>
+    <!-- Phase Controls (準備 / 入侵) -->
+    <div id="phase-controls" role="group" aria-label="階段控制">
+      <button id="start-invasion-btn" type="button">開啟新的一天</button>
+      <button id="toggle-dev-btn" type="button" aria-pressed="false" title="切換開發者模式 (F9)">Dev 模式</button>
+    </div>
+    <!-- Dev 面板（預設隱藏，JS 切換 body[data-dev] 顯示） -->
+    <div id="dev-panel" aria-label="開發工具" hidden>
+      <div class="dev-header">DEV 工具</div>
+      <div class="dev-actions">
+        <button data-dev-act="spawn-friendly" title="立即生成一隻友軍 (免費)">生成友軍</button>
+        <button data-dev-act="spawn-boss" title="立即召喚米諾陶 (需要Boss召喚陣)">召喚Boss</button>
+        <button data-dev-act="skip-spawn-cd" title="CD 歸零，立刻可再生成">跳過CD</button>
+        <button data-dev-act="add-psy" title="增加 50 靈能">+50 靈能</button>
+        <button data-dev-act="add-manpower" title="增加 100 人力">+100 人力</button>
+        <button data-dev-act="recompute-path" title="重算巡邏節點">重算路徑</button>
+        <button data-dev-act="log-placements" title="列出建築結構資訊">列出建築</button>
+        <button data-dev-act="toggle-spawn-debug" title="切換生成 debug 訊息">Spawn Debug</button>
+        <button data-dev-act="toggle-node-viz" title="切換巡邏節點可視化">節點可視化</button>
+  <button data-dev-act="spawn-enemy" title="立即生成一批敵軍">生成敵軍</button>
+      </div>
+      <div class="dev-log-hint">(輸出顯示於 Console)</div>
+    </div>
+    <section id="build-ui" aria-label="建設控制面板"></section>
+      <div id="hud-hints" aria-hidden="false" aria-live="polite"></div>
+    <template id="build-ui-template">
+      <div class="panel">
+        <div class="panel-row modes" role="group" aria-label="模式切換">
+          <button data-mode="view" class="mode-btn">檢視模式</button>
+          <button data-mode="build" class="mode-btn">建造模式</button>
+        </div>
+        <div class="panel-row structures" aria-label="結構清單"></div>
+        <div class="panel-row status" aria-live="polite"></div>
+      </div>
+    </template>
+      <div id="diagnostics" aria-live="polite" style="position:fixed; top:12px; left:12px; z-index:20; max-width:320px;">
+        <!-- runtime errors will be injected here -->
+      </div>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
